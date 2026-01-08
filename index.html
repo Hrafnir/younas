@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Min Web App</title>
+<style>
+
+        :root {
+
+            --primary-color: #4a90e2;
+
+            --bg-color: #f4f7f6;
+
+            --text-color: #333;
+
+        }
+
+        body {
+
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+            background-color: var(--bg-color);
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            height: 100vh;
+
+            margin: 0;
+
+        }
+
+        .app-container {
+
+            background: white;
+
+            padding: 2rem;
+
+            border-radius: 12px;
+
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+
+            width: 100%;
+
+            max-width: 400px;
+
+        }
+
+        h1 {
+
+            text-align: center;
+
+            color: var(--primary-color);
+
+            margin-bottom: 1.5rem;
+
+        }
+
+        .input-group {
+
+            display: flex;
+
+            gap: 10px;
+
+            margin-bottom: 1rem;
+
+        }
+
+        input[type="text"] {
+
+            flex: 1;
+
+            padding: 10px;
+
+            border: 2px solid #ddd;
+
+            border-radius: 6px;
+
+            outline: none;
+
+            transition: border-color 0.3s;
+
+        }
+
+        input[type="text"]:focus {
+
+            border-color: var(--primary-color);
+
+        }
+
+        button#add-btn {
+
+            padding: 10px 20px;
+
+            background-color: var(--primary-color);
+
+            color: white;
+
+            border: none;
+
+            border-radius: 6px;
+
+            cursor: pointer;
+
+            font-weight: bold;
+
+        }
+
+        button#add-btn:hover {
+
+            background-color: #357abd;
+
+        }
+
+        ul {
+
+            list-style: none;
+
+            padding: 0;
+
+        }
+
+        li {
+
+            background: #fff;
+
+            border-bottom: 1px solid #eee;
+
+            padding: 10px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            animation: fadeIn 0.3s ease;
+
+        }
+
+        .delete-btn {
+
+            background: #ff5f5f;
+
+            color: white;
+
+            border: none;
+
+            padding: 5px 10px;
+
+            border-radius: 4px;
+
+            cursor: pointer;
+
+            font-size: 0.8rem;
+
+        }
+
+        @keyframes fadeIn {
+
+            from { opacity: 0; transform: translateY(10px); }
+
+            to { opacity: 1; transform: translateY(0); }
+
+        }
+</style>
+</head>
+<body>
+<div class="app-container">
+<h1>Min Liste</h1>
+<div class="input-group">
+<input type="text" id="todo-input" placeholder="Hva må gjøres?">
+<button id="add-btn">Legg til</button>
+</div>
+<ul id="todo-list">
+</ul>
+</div>
+<script>
+
+        const input = document.getElementById('todo-input');
+
+        const addBtn = document.getElementById('add-btn');
+
+        const todoList = document.getElementById('todo-list');
+
+        // Funksjon for å legge til oppgave
+
+        function addTask() {
+
+            const taskText = input.value.trim();
+
+            if (taskText === "") {
+
+                alert("Vennligst skriv inn noe!");
+
+                return;
+
+            }
+
+            const li = document.createElement('li');
+
+            li.innerHTML = `
+<span>${taskText}</span>
+<button class="delete-btn">Slett</button>
+
+            `;
+
+            // Slett-knapp logikk
+
+            li.querySelector('.delete-btn').addEventListener('click', () => {
+
+                li.remove();
+
+            });
+
+            todoList.appendChild(li);
+
+            input.value = ""; // Tøm feltet
+
+            input.focus();
+
+        }
+
+        // Klikk på knapp
+
+        addBtn.addEventListener('click', addTask);
+
+        // Trykk på "Enter" i feltet
+
+        input.addEventListener('keypress', (e) => {
+
+            if (e.key === 'Enter') {
+
+                addTask();
+
+            }
+
+        });
+</script>
+</body>
+</html>
+ 
